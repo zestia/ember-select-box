@@ -12,7 +12,7 @@ function filter(options) {
   let using = containsString;
 
   const isGroup = (item) => {
-    return item && isArray(item[groups]);
+    return item && groups !== undefined && isArray(item[groups]);
   };
 
   const filter = (array) => {
