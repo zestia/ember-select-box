@@ -87,6 +87,36 @@ module('utils', function (hooks) {
       assert.deepEqual(results, expecting);
     });
 
+    test('filter by key (strict objects)', function (assert) {
+      assert.expect(3);
+
+      const strict = (name) => {
+        return new Proxy(
+          { name },
+          {
+            get(target, key) {
+              if (key in target) {
+                return target[key];
+              }
+
+              throw new Error(`no field named ${String(key)}`);
+            }
+          }
+        );
+      };
+
+      const foo = strict('foo');
+      const bar = strict('bar');
+      const baz = strict('baz');
+
+      const array = [foo, bar, baz];
+      const results = filter(array).by('name').query('b').run();
+
+      assert.strictEqual(results.length, 2);
+      assert.strictEqual(results[0], bar);
+      assert.strictEqual(results[1], baz);
+    });
+
     test('filter by keys', function (assert) {
       assert.expect(2);
 

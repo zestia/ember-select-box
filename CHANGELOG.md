@@ -1,5 +1,9 @@
 # Changelog
 
+## 18.0.1
+
+- Don't read an undefined groups key when filtering
+
 ## 18.0.0
 
 - Use `renderSettled` internally
