@@ -50,7 +50,7 @@
     "publint": "^0.3.16",
     "qunit": "^2.24.1",
     "qunit-dom": "^3.4.0",
-    "release-it": "^17.0.1",
+    "release-it": "^21.2.0",
     "rollup": "^4.22.5",
     "testem": "^3.15.1",
     "vite": "^7.1.9"
